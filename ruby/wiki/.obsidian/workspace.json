@@ -1,0 +1,201 @@
+{
+  "main": {
+    "id": "f789de57ae4478f7",
+    "type": "split",
+    "children": [
+      {
+        "id": "9fdd7d9fb3a5ebd0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "092f7d050077b329",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "ruby-pattern-matching.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ruby-pattern-matching"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "7ca3a789c679417a",
+    "type": "split",
+    "children": [
+      {
+        "id": "f5a45c1de8e73e53",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8d0d4f673bb1f227",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "b7bfb426aa00fb16",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "76609e5902aeee61",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "ddb1f21f85043f10",
+    "type": "split",
+    "children": [
+      {
+        "id": "8ca3f621a47c45cb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5d83025a9cc48c2e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "ruby-pattern-matching.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for ruby-pattern-matching"
+            }
+          },
+          {
+            "id": "978fca6580474bd3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "cli-commands.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from cli-commands"
+            }
+          },
+          {
+            "id": "038d465c44b6f235",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d6641d928d89129c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "f74c6bd59c812fcf",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "cli-commands.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of cli-commands"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "092f7d050077b329",
+  "lastOpenFiles": [
+    "ruby-language.md",
+    "ruby-internals.md",
+    "ruby-blocks-procs-lambdas.md",
+    "ruby-threads.md",
+    "index.md",
+    "ruby-classes-objects.md",
+    "log.md",
+    "log.md.tmp.61276.f81a6b5ffa37",
+    "index.md.tmp.61276.7b63ead13462",
+    "mruby.md",
+    "algebraic-effects.md",
+    "cli-commands.md",
+    "cli-arguments.md"
+  ]
+}

@@ -1,6 +1,6 @@
 # Agentic Design Patterns
 
-**Source:** Gulli, A. (2025). *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems.* Springer. Foreword by Saurabh Tiwary, VP & GM, CloudAI @ Google; thought leader perspective by Marco Argenti, CIO, Goldman Sachs.
+**Source:** Gulli, A. (2025). *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems.* Springer. Foreword by Saurabh Tiwary, VP & GM, CloudAI @ Google; thought leader perspective by Marco Argenti, CIO, Goldman Sachs; Fernandez, O. (2024). *Patterns of Application Development Using AI.* Leanpub.
 
 Agentic design patterns are reusable solutions to recurring design and implementation challenges in building AI agent systems. Analogous to software design patterns (GoF), they provide a shared vocabulary and proven templates that developers can apply across frameworks. Gulli's taxonomy covers 21 patterns across four categories, with implementations in LangChain/LangGraph, Crew AI, and Google Agent Developer Kit (ADK).
 
@@ -67,6 +67,24 @@ The field's trajectory is from Level 1 toward Level 3: single tool-using agents 
 - **LangChain / LangGraph** — flexible chaining and stateful graph-based orchestration
 - **Crew AI** — role-based multi-agent coordination with structured task handoffs
 - **Google ADK (Agent Developer Kit)** — Google AI infrastructure integration
+
+## Fernandez's Pattern Vocabulary (2024)
+
+Fernandez's *Patterns of Application Development Using AI* provides a complementary and partially overlapping pattern set grounded in Ruby-based production application development rather than agent orchestration frameworks. Key Fernandez patterns and their Gulli equivalents:
+
+| Fernandez Pattern | Description | Gulli Equivalent |
+|---|---|---|
+| **[[narrow-the-path\|Narrow The Path]]** | Overarching philosophy: focus the model on the specific task via prompting, RAG, or fine-tuning | (motivating principle, not a named pattern) |
+| **[[multitude-of-workers\|Multitude of Workers]]** | Decompose complex tasks into specialized AI worker components | Multi-Agent (Ch. 7) + Routing (Ch. 3) |
+| **[[rag\|RAG]]** | Retrieve and inject external knowledge at inference time | Knowledge Retrieval (Ch. 14) |
+| **[[tool-use\|Tool Use]]** | LLM invokes external functions/APIs | Tool Use (Ch. 5) |
+| **Process Manager** | AI worker orchestrates multi-step business process with state persistence | Planning (Ch. 6) |
+| **Ensemble** | Multiple workers vote on the same input | Parallelization (Ch. 4) |
+| **Dynamic Selection** | Classifier worker routes to specialist workers | Routing (Ch. 3) |
+| **Prompt Distillation** | LLM assists in creating and compressing prompts | (not named in Gulli) |
+| **IQO (Intelligent Query Optimization)** | Query Analyzer + Query Rewriter to improve RAG retrieval | (RAG sub-pattern, not named separately) |
+
+The Fernandez vocabulary foregrounds the *application developer's* perspective — Ruby classes, database-backed trigger messages, Railway Oriented Programming for error handling — rather than framework-level abstractions. This makes it complementary to Gulli's more framework-neutral taxonomy.
 
 ## Relationship
 

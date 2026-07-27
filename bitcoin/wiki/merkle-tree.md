@@ -6,4 +6,4 @@
 
 Merkle trees also underpin **compact block filters** (BIP158), which use Golomb-Rice Coded Sets to provide lightweight clients with efficient privacy-preserving block data. Each block filter commits to all output scripts in the block, allowing wallets to detect relevant transactions without downloading entire blocks. These filters replace the earlier Bloom filter approach, offering better privacy and bandwidth efficiency.
 
-**Related:** [[Bitcoin]], [[Blockchain]], [[Simplified Payment Verification]], [[Transactions]], [[Privacy in Bitcoin]]
+**Related:** [[Bitcoin]], [[Blockchain]], [[Simplified Payment Verification]], [[Transactions]], [[Privacy in Bitcoin]], [[Block Header and Blockchain Structure]]

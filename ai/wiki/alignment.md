@@ -30,6 +30,17 @@ Large language models like [[GPT-3]] are trained on a next-token prediction obje
 
 Alignment can reduce performance on standard NLP benchmarks. [[InstructGPT]] mitigated this by mixing pretraining gradients with RLHF updates (PPO-ptx), showing it's possible to align without sacrificing too much capability.
 
+## Reasoning-Model Alignment: RL with Verifiable Rewards
+
+DeepSeek-R1 (DeepSeek-AI, 2025) demonstrates a different alignment path for reasoning models. Instead of learning from human preference rankings, the model is trained with large-scale reinforcement learning using **rule-based rewards**: an accuracy reward that checks whether the final answer is correct, and a format reward that enforces a `<think>` / `<answer>` structure. The reward signal comes from verifiable problem domains (math, code, logic) rather than human judgments.
+
+This produces an "alignment" in the sense that the model becomes better at following the intended reasoning process, but the values being aligned are correctness and structural fidelity rather than broad human preferences. DeepSeek-R1 therefore adds a second RL stage that reintroduces human-preference alignment: reward models score helpfulness on the final summary and harmlessness on the full response, including the reasoning trace. The result is a tension between:
+
+- **Reasoning RL** — maximizes correctness via rule-based, verifiable rewards
+- **Preference RL** — maximizes helpfulness and harmlessness via learned reward models
+
+The paper notes a concrete alignment tax: after the harmlessness RL stage, DeepSeek-R1 refuses more Chinese factual queries, dropping accuracy on Chinese SimpleQA from a projected >70% to 63.7%. Safety alignment improved refusal behavior but measurably degraded factual helpfulness on that benchmark.
+
 ## Agentic Safety (Extended Alignment Problem)
 
 When models act as autonomous agents — invoking tools, modifying codebases, committing changes — alignment takes on new dimensions beyond output quality (Wang et al., 2025, arXiv:2508.11126):
@@ -56,3 +67,5 @@ Both are necessary. Neither is sufficient alone. (OpenAI, 2025; Gulli, 2025)
 ## Relationship
 
 Alignment is the core problem that [[InstructGPT]] solves using [[RLHF]]. It is a response to the risks of [[emergence]] and [[homogenization]] identified in the [[foundation-models]] report. The need for alignment grows with model scale as [[scaling-laws]] drive increasingly capable but potentially misaligned systems. In the agentic setting studied by [[ai-agentic-programming]] research, alignment extends from model outputs to autonomous multi-step actions — a qualitatively harder problem than aligning a single response.
+
+DeepSeek-R1 extends the alignment discussion to [[reasoning-model|reasoning models]]: rule-based rewards can align reasoning behavior without human feedback, but preference-based RL is still needed for helpfulness and harmlessness. This creates a layered alignment picture — correctness, format, language consistency, helpfulness, and harmlessness each require distinct reward signals.

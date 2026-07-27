@@ -11,6 +11,6 @@ Addresses have evolved through several formats:
 - **Bech32 (SegWit v0):** Native SegWit addresses starting with "bc1", offering lower fees and improved features.
 - **Bech32m (SegWit v1):** Taproot addresses also starting with "bc1", supporting Taproot spending conditions.
 
-The principle of "your keys, your coins" is fundamental: whoever controls the private keys controls the funds. Modern wallets use Hierarchical Deterministic (HD) key generation (BIP32) with recovery codes (BIP39) so that all keys can be derived from a single seed phrase, simplifying backup and recovery.
+The principle of "your keys, your coins" is fundamental: whoever controls the private keys controls the funds. Modern wallets use Hierarchical Deterministic (HD) key generation (BIP32) with recovery codes (BIP39) so that all keys can be derived from a single seed phrase, simplifying backup and recovery. See [[Bitcoin Wallet and Recovery]] for a deeper discussion of HD wallets, seed phrases, and extended public keys.
 
-**Related:** [[Bitcoin]], [[Digital Signatures]], [[Transactions]], [[Script]], [[Segregated Witness]], [[Taproot]]
+**Related:** [[Bitcoin]], [[Digital Signatures]], [[Transactions]], [[Script]], [[Segregated Witness]], [[Taproot]], [[Bitcoin Wallet and Recovery]]

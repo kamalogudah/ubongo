@@ -55,7 +55,8 @@ Semi-formal reasoning is most useful for *verification* (checking a claim about 
 
 ## Relationship
 
-- Semi-formal reasoning is a structured prompting technique within the broader family that includes chain-of-thought, [[react-pattern|ReAct]], and scratchpad reasoning — see [[ai-agentic-programming]].
+- Semi-formal reasoning is a structured prompting technique within the broader family that includes [[chain-of-thought|chain-of-thought]], [[react-pattern|ReAct]], and scratchpad reasoning — see [[ai-agentic-programming]].
 - It operationalizes [[verifiable-goal]] thinking at the reasoning level: the certificate itself is the structured verifiable artifact.
 - Applied to [[swe-agents|SWE agent]] verification, it improves patch quality assessment without requiring a live execution environment.
 - The explicit audit trail (premises, execution traces, counterexample attempt) addresses [[alignment]] requirements for agentic explainability: a human can read the certificate to understand why a verdict was reached.
+- [[reasoning-model|Reasoning models]] such as DeepSeek-R1 generate implicit chain-of-thought traces rather than explicit certificates. Semi-formal reasoning could be applied on top of these traces to make the reasoning auditable and verifiable, bridging emergent reasoning with structured verification.

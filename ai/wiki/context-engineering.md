@@ -1,6 +1,6 @@
 # Context Engineering
 
-**Source:** Galster, M., Yilmaz, M., Farshidi, S., & Taibi, D. (2026). "Configuring Agentic AI Coding Tools: An Empirical Study." Alware '26, ACM, 8 May 2026. Universities of Bamberg, Heidelberg, and Singapore. arXiv:2602.14690v4; also Gulli, A. (2025). *Agentic Design Patterns*, Appendix A and §Level 2.
+**Source:** Galster, M., Yilmaz, M., Farshidi, S., & Taibi, D. (2026). "Configuring Agentic AI Coding Tools: An Empirical Study." Alware '26, ACM, 8 May 2026. Universities of Bamberg, Heidelberg, and Singapore. arXiv:2602.14690v4; also Gulli, A. (2025). *Agentic Design Patterns*, Appendix A and §Level 2; Fernandez, O. (2024). *Patterns of Application Development Using AI.* Leanpub.
 
 Context engineering is the practice of designing and managing the complete input — the *context* — that an agent harness assembles for each model call. Unlike [[prompt-engineering]], which optimizes a single prompt-response exchange, context engineering governs what information a model sees across an entire session: which files are loaded, which prior results are retained, which tools are described, and how much detail is included at each step.
 
@@ -58,6 +58,28 @@ Beyond configuration artifacts, context engineering encompasses runtime decision
 3. Writes the patch → passes only the diff and failing tests to the verifier
 
 Each step minimizes context noise while retaining sufficient evidence for the next action.
+
+## Context Engineering for Reasoning Models
+
+[[reasoning-model|Reasoning models]] such as DeepSeek-R1 add a new context-management constraint: the internal chain-of-thought can consume thousands of tokens, leaving less room for file context, conversation history, and tool outputs. DeepSeek-R1 caps benchmark outputs at 32,768 tokens, and the reasoning trace is not user-visible by default — only a final summary is shown. This means context engineering for reasoning agents must decide:
+
+- How much of the reasoning trace to expose to downstream tools or verifiers
+- Whether to strip the `<think>` block before feeding output into other agents or evaluation frameworks
+- How to budget tokens between reasoning, file context, and conversation history
+
+The separation of reasoning trace from final answer is itself a context-design decision: it keeps the user's channel clean while preserving an audit trail for verification.
+
+## Fernandez's Latent Space Framing (2024)
+
+Fernandez approaches the same problem from a model-internal perspective using the concept of [[latent-space|latent space]] navigation. Where Galster et al. focus on the *infrastructure* for managing context (config files, hooks, skills), Fernandez focuses on the *cognitive problem* context engineering solves: keeping the model's generative process in the right neighborhood of its latent space.
+
+His [[narrow-the-path]] philosophy is the practitioner articulation of context engineering: developers must actively constrain the model's generative behavior through:
+
+- **System prompts** — the first context injection; establishes persona, scope, and constraints before any user input
+- **[[rag|RAG]]** — injects domain-specific, up-to-date knowledge at inference time; the most powerful form of context augmentation
+- **Hyperparameter control** — temperature, top-p, top-k, frequency penalties; tune the model's traversal behavior within the injected context
+
+Fernandez's addition to the context engineering concept: the **separation of instructions from data** as a structural context design principle. Mixing instructions (which the model should follow) with data (which the model should process) creates security vulnerabilities analogous to SQL injection. Using XML-style tagging (`<Instruction>`, `<Documents>`, `<UserQuery>`) to partition context is both a safety measure and a clarity improvement.
 
 ## Relationship
 

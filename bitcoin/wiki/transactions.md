@@ -16,4 +16,6 @@
 
 With [[Segregated Witness]], signature data was moved to a separate witness structure, removing it from the txid calculation and enabling improvements like the [[Lightning Network]].
 
-**Related:** [[Bitcoin]], [[Digital Signatures]], [[Blockchain]], [[Double-Spending]], [[Mining]], [[Segregated Witness]], [[Script]], [[Transaction Fees]], [[Timelocks]], [[Keys and Addresses]]
+**UTXO model.** Bitcoin uses an unspent transaction output model: every input consumes an existing UTXO, and every output creates a new one. A wallet's balance is the sum of UTXOs it can unlock. When constructing a payment, wallets perform [[UTXO and Coin Selection|coin selection]] to decide which outputs to spend, balancing transaction size, fees, and privacy.
+
+**Related:** [[Bitcoin]], [[Digital Signatures]], [[Blockchain]], [[Double-Spending]], [[Mining]], [[Segregated Witness]], [[Script]], [[Transaction Fees]], [[Timelocks]], [[Keys and Addresses]], [[UTXO and Coin Selection]], [[Mempool and Transaction Relay]]

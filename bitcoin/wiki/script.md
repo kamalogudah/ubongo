@@ -15,4 +15,6 @@ Common script patterns include:
 
 Script opcodes include cryptographic operations (`OP_CHECKSIG`, `OP_HASH160`), timelock enforcement (`OP_CHECKLOCKTIMEVERIFY`, `OP_CHECKSEQUENCEVERIFY`), and arithmetic operators.
 
-**Related:** [[Transactions]], [[Digital Signatures]], [[Segregated Witness]], [[Taproot]], [[Timelocks]], [[Multisignature]]
+Modern upgrades have extended Script's capabilities. [[Segregated Witness]] introduced a separate witness structure and versioned scripts. [[Taproot]] uses [[Taproot|Tapscript]] with Schnorr signatures and `OP_CHECKSIGADD`, enabling complex contracts that look like simple payments when spent cooperatively.
+
+**Related:** [[Transactions]], [[Digital Signatures]], [[Segregated Witness]], [[Taproot]], [[Timelocks]], [[Keys and Addresses]], [[Bitcoin Wallet and Recovery]]

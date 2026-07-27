@@ -30,7 +30,24 @@ Fine-tune the SFT model using RL to maximize the reward model's score, with a KL
 - Can increase toxicity when explicitly prompted for toxic content
 - Alignment reflects the preferences of the labeler group, not universal human values
 - Still makes simple mistakes (fails to follow instructions, makes up facts)
+- Human preference labels are expensive and do not scale to tasks with objectively verifiable answers (math, code, formal logic)
+
+## Alternative: Reinforcement Learning without Human Feedback
+
+DeepSeek-R1 (DeepSeek-AI, 2025) challenges the assumption that RL alignment requires human feedback. DeepSeek-R1-Zero is trained with pure RL using **rule-based rewards** (correctness + format) and no supervised fine-tuning or human preference data. The resulting model develops self-verification, reflection, and long chain-of-thought reasoning — capabilities usually produced by SFT + RLHF pipelines.
+
+Key differences from RLHF:
+
+| Aspect | RLHF (InstructGPT) | DeepSeek-R1-Zero |
+|---|---|---|
+| Reward source | Human preference rankings | Rule-based verifiers |
+| Preliminary step | Supervised fine-tuning on demonstrations | None — RL directly on base model |
+| Critic model | Separate reward model | None — [[grpo|GRPO]] uses group-relative baseline |
+| Optimization target | Helpfulness, harmlessness, honesty | Correctness and output structure |
+| Failure mode | Reward hacking on learned reward model | Poor readability, language mixing |
+
+This does not replace RLHF for general-purpose alignment, but it shows that for verifiable reasoning domains, human feedback is not necessary to elicit powerful aligned behavior.
 
 ## Relationship
 
-RLHF directly addresses the [[alignment]] problem raised by [[GPT-3]] and the risks identified in the [[foundation-models]] report. It provides a method to steer [[emergence|emergent behaviors]] toward human intent.
+RLHF directly addresses the [[alignment]] problem raised by [[GPT-3]] and the risks identified in the [[foundation-models]] report. It provides a method to steer [[emergence|emergent behaviors]] toward human intent. DeepSeek-R1 complements this picture by showing that rule-based RL can align reasoning behavior in domains where ground-truth verification is available.

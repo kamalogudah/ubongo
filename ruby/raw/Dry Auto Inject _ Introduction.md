@@ -1,0 +1,50 @@
+---
+title: "Dry Auto Inject / Introduction"
+source: "https://hanakai.org/learn/dry/dry-auto_inject/v1.1"
+author:
+published:
+created: 2026-06-30
+description: "Automatic dependency injection from a container"
+tags:
+  - "clippings"
+---
+1. [Dry Auto Inject](/learn/dry/dry-auto_inject/v1.1)
+
+v1.1
+
+# Introduction
+
+dry-auto\_inject provides low-impact dependency injection and resolution support for your classes.
+
+It’s designed to work with a container that holds your application’s dependencies. It works well with [`Dry::Core::Container`](/learn/dry/dry-core/container), but supports any container that responds to the `#[]` interface. [Dry System’s containers](/learn/dry/dry-system/container) are already integrated with dry-auto\_inject.
+
+### Why use dry-auto\_inject?Splitting your application’s behavior into smaller, more focused units makes for logic that is easier to understand, test, and refactor. Dependency injection is what then allows you to combine these small units to create more sophisticated behavior.
+
+By using a container and dry-auto\_inject, this process becomes easy. You don’t need to worry about building constructors or accessors, and adding extra dependencies is as easy as adding a string to a list.
+
+### Usage example```
+# Set up a custom container
+class MyContainer
+  def self.    case name
+    when "users_repository"
+      UsersRepository.new
+    when "operations.create_user"
+      CreateUser.new
+    end
+  end
+end
+
+# Set up your auto-injection mixin
+Import = Dry::AutoInject(MyContainer)
+
+class CreateUser
+  include Import["users_repository"]
+
+  def call(user_attrs)
+    users_repository.create(user_attrs)
+  end
+end
+
+create_user = MyContainer["operations.create_user"]
+create_user.call(name: "Jane")
+```

@@ -16,6 +16,21 @@ The standard evaluation platform for SWE agents is **SWE-Bench Verified** (Chowd
 
 SWE-Master achieves **70.8% resolve rate** on SWE-Bench Verified with TTS@8, rising to **76.2%** with physical execution (Pass@8).
 
+## Reasoning Models on SWE-Bench Verified
+
+DeepSeek-R1 (DeepSeek-AI, 2025) achieves **49.2%** on SWE-Bench Verified using the agentless framework. This is below the top specialized SWE agents (SWE-Master: 76.2%) but above non-reasoning generalist models such as GPT-4o-0513 (38.8%) and Claude-3.5-Sonnet-1022 (50.8% is comparable). DeepSeek-R1 performs slightly better than its base model DeepSeek-V3 (42.0%), suggesting that general reasoning capability transfers to software engineering but does not yet match agents explicitly trained for the task.
+
+The paper attributes the gap to limited RL training on software-engineering data: long evaluation times make it expensive to run SWE-Bench inside the RL loop. Future work proposed includes rejection sampling on software-engineering trajectories and asynchronous evaluation during RL.
+
+| Model | SWE-Bench Verified (Resolved) |
+|---|---|
+| GPT-4o-0513 | 38.8% |
+| Claude-3.5-Sonnet-1022 | 50.8% |
+| DeepSeek-V3 | 42.0% |
+| DeepSeek-R1 | 49.2% |
+| OpenAI-o1-1217 | 48.9% |
+| SWE-Master (Pass@8) | 76.2% |
+
 ## Post-Training Pipeline
 
 SWE-Master's training follows a three-stage pipeline:
@@ -51,4 +66,5 @@ The [[agent-harness]] provides: file system access, LSP server, test runner, and
 - [[sub-agents]] patterns (architect → coder → reviewer) appear in systems like SWE-Agent, AutoCodeRover, and ChatDev.
 - The post-training pipeline (SFT → RL with execution feedback) is a domain-specific application of [[rlhf]] principles, replacing human preference signals with objective test execution results.
 - [[semi-formal-reasoning]] extends SWE agent capabilities to patch equivalence verification without requiring a live execution environment.
-- Test-time scaling is a form of inference-time search: multiple candidate solutions are generated and ranked before committing, analogous to beam search at the solution level rather than the token level.
+- [[test-time-scaling|Test-time scaling]] is a form of inference-time search: multiple candidate solutions are generated and ranked before committing, analogous to beam search at the solution level rather than the token level.
+- [[reasoning-model|Reasoning models]] such as DeepSeek-R1 show that general reasoning capability partially transfers to SWE tasks, but specialized SWE agents still outperform them, indicating that domain-specific RL training remains valuable.

@@ -21,5 +21,7 @@ BERT achieved state-of-the-art on 11 NLP tasks, including GLUE (80.5%, +7.7% abs
 
 - Enabled by the [[Transformer]] architecture
 - BERT's fine-tuning paradigm contrasts with [[GPT-3]]'s [[in-context-learning]] approach (no gradient updates)
+- It also contrasts with GPT-1's "generative pre-training + supervised fine-tuning" recipe: BERT uses bidirectional masked LM rather than left-to-right generation, which Devlin et al. argue is better for sentence-level and token-level understanding tasks
 - Classified as a [[foundation-models|foundation model]] by Bommasani et al.
 - Shows that scale + bidirectional pre-training matter more than task-specific architectures
+- Together with GPT-1/2, BERT helped establish [[transfer-learning|transfer learning]] via pre-training as the dominant NLP paradigm

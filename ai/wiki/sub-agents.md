@@ -1,6 +1,6 @@
 # Sub-agents
 
-**Source:** Osmani, A. (2026-06-07). *Loop Engineering*. addyosmani.com; Greyling, C. (2026-06-09). *The Core of Loop Engineering*. cobusgreyling.medium.com; MindStudio Team (2026-06-09). *What Is Loop Engineering?*. mindstudio.ai
+**Source:** Osmani, A. (2026-06-07). *Loop Engineering*. addyosmani.com; Greyling, C. (2026-06-09). *The Core of Loop Engineering*. cobusgreyling.medium.com; MindStudio Team (2026-06-09). *What Is Loop Engineering?*. mindstudio.ai; Fernandez, O. (2024). *Patterns of Application Development Using AI.* Leanpub.
 
 Sub-agents are specialised AI agent instances spawned by an orchestrating agent or loop to handle discrete subtasks, each with distinct instructions and optionally a different model. The central structural principle is the **maker/checker split**: the agent that produces work should not be the one that evaluates it.
 
@@ -61,6 +61,17 @@ The **Agent-to-Agent (A2A)** protocol (Gulli, 2025, Ch. 15) is an emerging stand
 - Decentralized multi-agent coordination that scales beyond hierarchical trees
 
 A2A addresses the open protocol problem identified in [[ai-agentic-programming]] research: no standard agent communication protocol has existed, forcing current systems to rely on heterogeneous web services and custom interfaces.
+
+## Fernandez's "Multitude of Workers" Framing (2024)
+
+Fernandez's [[multitude-of-workers]] concept describes the same architecture from an application developer's perspective. Where Osmani focuses on orchestration and the maker/checker split, Fernandez emphasizes the *microservices analogy*: each AI worker is a loosely coupled, independently deployable component with a clear interface (system prompt + function signatures).
+
+Key additions from the Multitude of Workers framing:
+
+- **Process Manager pattern:** An AI worker can orchestrate an entire multi-step business process — receiving a trigger message, maintaining state via conversation transcript, calling subsidiary tools sequentially or in parallel, and signaling completion. Trigger messages should be persisted as database-backed objects for auditability and failure recovery.
+- **Ensemble workers:** Multiple workers independently process the same input with different models or prompts; the final output is determined by majority vote. This extends the maker/checker split to N-way verification.
+- **Dynamic selection:** A lightweight classifier worker (using a small, fast model) routes incoming queries to the appropriate specialist worker at runtime — the equivalent of Gulli's Routing pattern at the worker level.
+- **Model tier matching:** Different workers can use different models — a fast, cheap model for classification; a capable mid-tier model for generation; the strongest available model for verification. This is the cost optimization layer.
 
 ## Relationship to Other Concepts
 

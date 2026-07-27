@@ -4,6 +4,11 @@ Read these papers and create entity pages in wiki/. For each key concept
 create a markdown file with a summary, explanation, related links using
 [[brackets]], and note any contradictions between papers.
 ```
+```
+Read the files under the folder raw and create entity pages in wiki folder. For each key concept
+create a markdown file with a summary, explanation, related links using, also create an index.md listing every entity page with a one-line description, and a log.md tracking what was compiled and when
+[[brackets]].
+```
 ### Step 2
 Drop a new paper into raw/, any paper related to transformers, language models, or AI alignment works well. Then run the compilation prompt again, this time with a small addition:
 ```

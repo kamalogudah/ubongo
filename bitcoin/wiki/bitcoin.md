@@ -8,4 +8,6 @@ Bitcoin network participants include **full nodes** (which validate all transact
 
 Protocol upgrades such as [[Segregated Witness]] and [[Taproot]] have expanded Bitcoin's capabilities, fixing [[Transaction Malleability]], improving privacy, and enabling advanced smart contracts through [[Script]].
 
-**Related:** [[Blockchain]], [[Proof-of-Work]], [[Double-Spending]], [[Mining]], [[Merkle Tree]], [[Consensus]], [[Digital Signatures]], [[Simplified Payment Verification]], [[Keys and Addresses]], [[Script]], [[Segregated Witness]], [[Taproot]]
+**History and user journey.** Bitcoin was introduced in 2008 by Satoshi Nakamoto and launched in January 2009 with the mining of the genesis block. New users typically start by choosing a [[Bitcoin Wallet and Recovery|wallet]], receiving a small amount of bitcoin to an address, and learning to send and receive transactions. Because the system is permissionless, anyone can run a full node, mine, or develop applications without obtaining approval.
+
+**Related:** [[Blockchain]], [[Proof-of-Work]], [[Double-Spending]], [[Mining]], [[Merkle Tree]], [[Consensus]], [[Digital Signatures]], [[Simplified Payment Verification]], [[Keys and Addresses]], [[Script]], [[Segregated Witness]], [[Taproot]], [[Bitcoin Core]], [[Bitcoin Wallet and Recovery]]

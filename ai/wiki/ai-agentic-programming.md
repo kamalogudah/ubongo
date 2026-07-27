@@ -33,17 +33,24 @@ The transition was enabled by three trends: LLMs that can reason over multiple s
 
 ## Key Enablers
 
-**Large language models:** Models like GPT-5, Claude Opus 4, Gemini, DeepSeek form the reasoning core — generating code, planning steps, calling tools, and synthesising results. Their [[in-context-learning]] capabilities allow adaptation to diverse codebases and task types without task-specific fine-tuning.
+**Large language models:** Models like GPT-5, Claude Opus 4, Gemini, DeepSeek form the reasoning core — generating code, planning steps, calling tools, and synthesising results. Their [[in-context-learning]] capabilities allow adaptation to diverse codebases and task types without task-specific fine-tuning. Newer **[[reasoning-model|reasoning models]]** such as DeepSeek-R1 and OpenAI-o1 extend this core by generating long internal chain-of-thought traces before acting, improving performance on complex planning, math, and debugging tasks.
 
 **Structured prompting:**
-- *Chain-of-thought (CoT):* explicit reasoning traces before acting
+- *[[chain-of-thought|Chain-of-thought (CoT)]]:* explicit reasoning traces before acting
 - *[[react-pattern|ReAct]]:* interleaved reasoning and tool-calling steps
 - *Scratchpad:* working memory space for partial results and plans
 - *Modular prompting:* separate planner, executor, and verifier roles
 
 **Tool integration:** Agents call compilers, debuggers, test runners, linters, build systems, and version control. Tool interfaces range from natural language instructions to structured JSON schemas and Language Server Protocol calls. Without the ability to run code and observe results, an agent cannot close the feedback loop.
 
-**State and context management:** Fixed context windows require strategies for long-running tasks: sliding windows, persistent external storage (vector DBs), summarization of prior actions, RAG retrieval of relevant history. Hierarchical memory — short-term interaction history, mid-term planning objectives, long-term domain knowledge — is an open research area.
+**State and context management:** Fixed context windows require strategies for long-running tasks: sliding windows, persistent external storage (vector DBs), summarization of prior actions, RAG retrieval of relevant history. Hierarchical memory — short-term interaction history, mid-term planning objectives, long-term domain knowledge — is an open research area. Reasoning models add a new memory consideration: the internal chain-of-thought can consume thousands of tokens, leaving less room for file context and conversation history.
+
+## Reasoning Models in Agentic Programming
+
+DeepSeek-R1 (DeepSeek-AI, 2025) demonstrates that reasoning models can be produced via reinforcement learning on verifiable tasks, without relying on massive human demonstration datasets. For agentic programming, this has two practical implications:
+
+1. **Long-horizon planning improves:** on SWE-Bench Verified, DeepSeek-R1 resolves 49.2% of issues, approaching specialized SWE-agent systems and outperforming non-reasoning models like GPT-4o and Claude-3.5-Sonnet.
+2. **Prompting conventions change:** DeepSeek-R1 performs worse with few-shot prompting. The recommended pattern is zero-shot problem description with explicit output format, not worked examples. This contradicts standard prompt-engineering practice for non-reasoning models.
 
 ## Behavioural Taxonomy
 
@@ -101,3 +108,5 @@ Loop engineering (practitioner concept) and AI agentic programming (academic con
 - [[emergence]] is the mechanism by which multi-step autonomous reasoning arose from pre-training objectives not designed to produce it.
 - The [[turing-test]] is the 1950 criterion that agentic programming systems now routinely satisfy in narrow domains — they produce code that passes tests without explicit step-by-step instruction.
 - [[learning-machines]] is Turing's 1948/1950 vision of the system; AI agentic programming is its 2023–2025 engineering realisation.
+- [[reasoning-model|Reasoning models]] and [[test-time-scaling|test-time scaling]] are the newest capability layer: they allow agents to spend more inference-time computation on hard decisions before committing to code changes.
+- [[chain-of-thought|Chain-of-thought reasoning]] is the internal representation that reasoning models use; agents can either consume the final summary or inspect the reasoning trace for debugging and verification.

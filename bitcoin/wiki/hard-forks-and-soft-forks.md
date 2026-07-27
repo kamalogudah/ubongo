@@ -13,6 +13,6 @@
 - **OP_CHECKSEQUENCEVERIFY (BIP112):** enabled relative timelocks
 - **Taproot (BIP341):** improved privacy and smart contract flexibility
 
-Activation mechanisms have evolved from miner signaling (BIP9) to the "speedy trial" approach used for Taproot, where miners signal readiness during a predefined period. This ensures the upgrade has both hash rate and economic support before activating.
+Activation mechanisms have evolved from miner signaling (BIP9) to the "speedy trial" approach used for Taproot, where miners signal readiness during a predefined period. This ensures the upgrade has both hash rate and economic support before activating. These mechanisms are documented through the [[Bitcoin Improvement Proposals|BIP process]] and implemented in [[Bitcoin Core]] and other node software.
 
-**Related:** [[Consensus]], [[Segregated Witness]], [[Taproot]], [[Mining]], [[Bitcoin]], [[Timelocks]]
+**Related:** [[Consensus]], [[Segregated Witness]], [[Taproot]], [[Mining]], [[Bitcoin]], [[Timelocks]], [[Bitcoin Improvement Proposals]], [[Bitcoin Core]]

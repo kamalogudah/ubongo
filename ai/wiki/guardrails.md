@@ -1,6 +1,6 @@
 # Guardrails
 
-**Source:** OpenAI. *A Practical Guide to Building Agents.* 2025, pp. 24–31; Gulli, A. (2025). *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems.* Springer, Chapter 18 (Guardrails and Safety Patterns).
+**Source:** OpenAI. *A Practical Guide to Building Agents.* 2025, pp. 24–31; Gulli, A. (2025). *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems.* Springer, Chapter 18 (Guardrails and Safety Patterns); Fernandez, O. (2024). *Patterns of Application Development Using AI.* Leanpub.
 
 Guardrails are safety constraints that bound agent behavior at runtime, preventing harmful, off-topic, or policy-violating outputs regardless of what the agent is instructed to do. Unlike training-time [[alignment]], guardrails operate at inference time as an independent enforcement layer — they can be added, updated, or removed without retraining the underlying model.
 
@@ -52,6 +52,17 @@ This mirrors the [[sub-agents|maker/checker]] pattern: the "checker" is a specia
 | **Failure mode** | Model generalizes badly out of distribution | Guardrail bypassed via adversarial input |
 
 Both are necessary. Training-time alignment makes the model generally helpful and safe; guardrails enforce deployment-specific constraints that general alignment cannot anticipate.
+
+## Fernandez's Quality Control Framing (2024)
+
+Fernandez presents guardrails and evaluation as "two sides of the same coin" in the quality control layer of a [[compound-ai-systems|compound AI system]]:
+
+- **Eval** — assesses whether an AI worker's output meets quality, accuracy, or factual criteria. In [[rag|RAG]] systems, evaluation metrics (faithfulness, answer relevance, context precision) provide the ground-truth quality signal.
+- **Guardrail** — blocks or flags outputs that violate constraints before they reach the user or downstream system. Evaluation determines *quality*; guardrails enforce *safety and scope*.
+
+For RAG specifically, Fernandez treats the RAGAs evaluation framework as the embedded quality control layer: a second LLM scores outputs on faithfulness and relevance, acting as an automated checker (see [[sub-agents|maker/checker pattern]]) within the RAG pipeline.
+
+The **Aspect Critique** technique implements this directly: multiple LLMs independently evaluate a response on dimensions like harmlessness, correctness, coherence, and conciseness, with majority vote determining the final verdict. Using at least three separate LLM calls (ideally with different models) reduces individual model bias.
 
 ## Relationship
 

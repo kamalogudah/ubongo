@@ -11,6 +11,6 @@ Pools use different payout methods:
 - **Proportional (PROP):** Rewards distributed proportionally to shares contributed for the round.
 - **FPPS (Full Pay Per Share):** Includes both block subsidy and expected transaction fees.
 
-Mining pools concentrate hashing power, which raises centralization concerns. The largest pools must be trusted to behave honestly, as a pool with majority hash rate could theoretically attempt a double-spend or reorganize the blockchain. However, pool participants can switch pools easily, creating competitive pressure. Some protocols like Stratum V2 aim to decentralize pool operations by allowing miners to construct their own block templates.
+Mining pools concentrate hashing power, which raises centralization concerns. The largest pools must be trusted to behave honestly, as a pool with majority hash rate could theoretically attempt a double-spend or reorganize the blockchain. However, pool participants can switch pools easily, creating competitive pressure. Some protocols like Stratum V2 aim to decentralize pool operations by allowing miners to construct their own block templates rather than delegating template selection entirely to the pool operator.
 
-**Related:** [[Mining]], [[Proof-of-Work]], [[Bitcoin]], [[Consensus]], [[Transaction Fees]]
+**Related:** [[Mining]], [[Proof-of-Work]], [[Bitcoin]], [[Consensus]], [[Transaction Fees]], [[Mining Difficulty and Retargeting]]

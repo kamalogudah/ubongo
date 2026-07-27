@@ -6,7 +6,7 @@ An agent harness is the environment and scaffolding in which a single AI coding 
 
 ## Distinction from Loop Engineering
 
-The harness equips one agent for one run. [[Loop engineering]] sits one level above: it adds the heartbeat (schedule or trigger), the ability to spawn helpers, and the persistence mechanism that feeds state back into the next run.
+The harness equips one agent for one run. [[loop-engineering]] sits one level above: it adds the heartbeat (schedule or trigger), the ability to spawn helpers, and the persistence mechanism that feeds state back into the next run.
 
 | | Harness | Loop |
 |---|---|---|

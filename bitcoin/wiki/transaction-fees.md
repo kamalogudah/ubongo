@@ -14,4 +14,6 @@ Fee rates are estimated based on recent transaction demand. Wallets use fee esti
 
 Each block's coinbase transaction collects all fees from included transactions. As the block subsidy halves approximately every four years, fees will eventually become the sole miner reward.
 
-**Related:** [[Transactions]], [[Mining]], [[Mining Pools]], [[Bitcoin]], [[MemPool]]
+**Mempool dynamics.** Fees emerge from competition for limited block space in each node's [[Mempool and Transaction Relay|mempool]]. During high demand, users must bid higher fee rates for inclusion; during low demand, even low-fee transactions confirm quickly. Fee estimators such as Bitcoin Core's `estimatesmartfee` observe recent mempool behavior to suggest rates.
+
+**Related:** [[Transactions]], [[Mining]], [[Mining Pools]], [[Bitcoin]], [[Mempool and Transaction Relay]], [[UTXO and Coin Selection]]
